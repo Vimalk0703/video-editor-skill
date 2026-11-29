@@ -1,9 +1,21 @@
 {
   "name": "video-editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Edit raw footage into engaging reels, shorts and YouTube videos: cuts, motion graphics, VFX, SFX, captions, with intake questions and a measured quality check.",
-  "author": { "name": "Vimal Kumar Parthasarathy", "url": "https://github.com/Vimalk0703" },
+  "author": {
+    "name": "Vimal Kumar Parthasarathy",
+    "url": "https://github.com/Vimalk0703"
+  },
   "homepage": "https://github.com/Vimalk0703/video-editor-skill",
   "license": "MIT",
-  "keywords": ["video", "editing", "reels", "shorts", "motion-graphics", "captions", "sfx", "content-creation"]
+  "keywords": [
+    "video",
+    "editing",
+    "reels",
+    "shorts",
+    "motion-graphics",
+    "captions",
+    "sfx",
+    "content-creation"
+  ]
 }

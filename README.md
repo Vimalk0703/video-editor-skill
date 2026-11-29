@@ -72,6 +72,7 @@ What happens next:
 |---|---|
 | [Getting started](docs/getting-started.md) | Your first edit, step by step |
 | [Usage examples](docs/usage.md) | Prompts for every kind of video and follow up changes |
+| [How it learns your style](docs/personalization.md) | Onboarding, learned rules, undo, progress |
 | [How it works](docs/how-it-works.md) | The pipeline and why it is built this way |
 | [Scripts reference](docs/scripts.md) | Every helper script, its options and file formats |
 | [FAQ](docs/faq.md) | Privacy, cost, languages, fonts, updating, uninstalling |
@@ -91,14 +92,22 @@ What happens next:
 
 Run `python3 skills/video-editor/scripts/check_env.py` any time to see what is missing.
 
-## Make it yours: the style profile
+## Never edited a video? Start here
 
-The more you edit, the better it gets. After each video the skill offers to save what you approved or
-corrected into a `video-style.md` file: your handle, colours, fonts, the layout that worked for your setup,
-caption style, sound levels, words it keeps mishearing, and things it must never do. Next time those become
-the recommended answers.
+If it is your first video, the skill notices you have no style yet and asks six plain questions: what your
+videos are about, who they are for, where you post, your handle, the vibe you want, and captions and sound.
+It shows the layout choices drawn on a frame of your own video, so you pick by looking, not by jargon. After
+the edit it gives you two or three tips for recording the next one better.
 
-Start from [the template](skills/video-editor/assets/style-profile.template.md) or read
+## It learns your style
+
+Every correction teaches it. Say "never put graphics on my face" once and it becomes a rule. Say "the
+effects are too loud" in two different videos and it becomes a rule by itself. Each edit starts by reading
+your rules, so the questions get fewer and the first draft gets closer. Every rule has an id you can undo
+("forget R3"), and it all lives in a small readable file in your project. Nothing from inside a video can
+ever become a rule. How it works: [docs/personalization.md](docs/personalization.md).
+
+Your profile grows automatically from your corrections. You can also start from [the template](skills/video-editor/assets/style-profile.template.md) or read
 [a real profile](examples/style-profile.example.md) from an AI education channel built over dozens of edits.
 
 ## What it believes about good editing
@@ -143,10 +152,10 @@ fails a render that is the wrong size or too loud.
 ```
 skills/video-editor/
   SKILL.md                 the workflow the agent follows (short, points to references)
-  references/              intake questions, editing craft, layouts, motion graphics, captions,
-                           sound, quality bar, delivery, style profile, troubleshooting
-  scripts/                 check_env, look, transcribe, pauses, cut, space, matte, make_sfx,
-                           mix, captions, compose, qa, deliver
+  references/              intake questions, onboarding, learning, editing craft, layouts, motion
+                           graphics, captions, sound, quality bar, delivery, style profile, troubleshooting
+  scripts/                 check_env, look, transcribe, pauses, cut, space, matte, make_sfx, mix,
+                           captions, compose, qa, deliver, learn, tips, preview_layouts
   assets/                  style profile template
   agents/openai.yaml       Codex display metadata
 evals/                     trigger prompts, output evals, rubric schema, how to run them

@@ -21,7 +21,7 @@ SUSPICIOUS = [
         r"without (asking|telling) the user",
     ]
 ]
-ALLOWED = {"SECURITY.md", "tests/scan_text.py", "evals/evals.json", "evals/prompts.csv"}
+ALLOWED = {"SECURITY.md", "tests/scan_text.py", "tests/smoke_test.sh", "evals/evals.json", "evals/prompts.csv"}
 TEXT = {".md", ".py", ".sh", ".json", ".csv", ".yaml", ".yml", ".txt", ".toml"}
 
 

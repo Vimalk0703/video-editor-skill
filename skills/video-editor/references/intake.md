@@ -23,6 +23,15 @@ for, what must stay visible, what "good" means to them. Ask once, well, and then
 - If the user says "autopilot", "just do it", "you decide": pick the recommended options, say which ones you
   picked at the top of the delivery note, and go.
 
+## Beginner mode
+
+For a first time creator, the same questions in plain words, each with a one line example of the result:
+- Layout: "Words pop up in the empty space above your head, then a panel explains the steps while you talk
+  below it" instead of "Hybrid".
+- Sound: "Little whoosh and pop sounds when things appear (no music)" instead of "SFX only".
+- Hook: "The first two seconds decide if people keep watching. Start with your boldest line?"
+Show `edit/look/layouts.jpg` from `preview_layouts.py` so they choose by looking at their own frame.
+
 ## The four core questions (always)
 
 **1. Layout.** Pick 2 to 4 that fit this footage (catalogue in `layouts.md`).

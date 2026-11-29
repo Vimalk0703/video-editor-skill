@@ -27,9 +27,12 @@ real, filled in profile from an AI education channel.
 
 ## When to update it
 
-At delivery, list any new preference the user stated or any correction they made during the edit, and
-offer to add it. Write it only after they say yes. Keep entries short, concrete and dated when useful
-("Approved Nov 2026: board as screen for blank whiteboards").
+Two parts, two owners:
+- The **learned rules** block (between `<!-- learned:start -->` and `<!-- learned:end -->`) is written
+  automatically by `scripts/learn.py` from the user's own corrections and stated preferences. See
+  `learning.md`. Never edit it by hand; use `learn.py rule` and `learn.py forget`.
+- Everything **outside** that block (identity, colours, layouts with measurements) is the creator's. Offer
+  additions at delivery and write them only after they say yes.
 
 ## How to use it at intake
 

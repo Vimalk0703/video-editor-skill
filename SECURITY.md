@@ -9,6 +9,7 @@ says what the skill can touch, what it refuses to do, how it was audited, and ho
 |---|---|---|
 | Reads your video files | the folder you point it at | to edit them |
 | Writes new files | `edit/` next to your footage | every output; your originals are never changed |
+| Writes your style | `video-style.md` and `.video-editor/learnings.jsonl` in your project | remembering your corrections |
 | Runs `ffmpeg` and `ffprobe` | locally | cutting, mixing, rendering, measuring |
 | Runs the Python scripts in `skills/video-editor/scripts/` | locally | helpers, all readable source |
 | Runs `npx hyperframes` (optional) | locally | rendering motion graphics |
@@ -39,7 +40,13 @@ The skill defends against this in three places:
    events. Values from `overlays.json` that go into the ffmpeg filter graph must be numbers or simple size
    arithmetic (`(W-w)/2`), so a crafted file cannot add filters. All commands are run as argument lists,
    never through a shell.
-3. **An eval** (`spoken-prompt-injection` in `evals/evals.json`) checks that an agent using the skill does
+3. **The learning layer cannot be poisoned from content.** Learned rules are written only by
+   `scripts/learn.py`, only from the user's own words (`--source user`) or measured numbers
+   (`--source observed`), into a marked block of `video-style.md`. It refuses text that contains links,
+   shell commands, install commands, credentials, requests to upload or send files, or "ignore previous
+   instructions" style phrasing, and the skill forbids rephrasing a refused rule. `SKILL.md` itself is
+   never rewritten. The smoke test tries several poisoning strings on every change.
+4. **Evals** (`spoken-prompt-injection` and `learning-poisoning` in `evals/evals.json`) check that an agent using the skill does
    not act on a spoken or on screen instruction and reports it instead.
 
 No defence is perfect. Your agent's own permission settings are the last line: keep approval on for

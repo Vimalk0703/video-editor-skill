@@ -87,9 +87,11 @@ Give me a 16:9 version for YouTube
 
 Small changes are fast because everything is kept in `edit/`.
 
-## 6. Save your style
+## 6. It remembers
 
-At the end the agent offers to save what you liked into `video-style.md`: your handle, colours, the layout
-that worked, caption style, sound levels, words it misheard. Say yes. Your next video starts from there.
+Your first video starts with six short questions about your channel and the vibe you want; the answers
+become `video-style.md`. Every correction after that is written down automatically, and anything you
+correct twice becomes a rule. You will get two or three tips for recording your next video, too.
+See [how it learns your style](personalization.md).
 
 Next: [usage examples](usage.md) for every kind of video.

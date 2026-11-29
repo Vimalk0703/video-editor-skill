@@ -19,6 +19,9 @@ are noted.
 | `compose.py` | composite base, graphics, matte, captions, audio; or swap audio only | |
 | `qa.py` | measured checks and review sheets; exit code 1 on blocking failures | |
 | `deliver.py` | two pass encode under a size limit | |
+| `learn.py` | the personal layer: stated rules, logged corrections, auto promotion, forget, progress | |
+| `tips.py` | two or three footage tips for the next recording, from what was measured | |
+| `preview_layouts.py` | layout options drawn on a frame of the user's own video | |
 
 ## Common commands
 
