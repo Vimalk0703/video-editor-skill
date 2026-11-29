@@ -34,7 +34,10 @@ Show `edit/look/layouts.jpg` from `preview_layouts.py` so they choose by looking
 
 ## The four core questions (always)
 
-**1. Layout.** Pick 2 to 4 that fit this footage (catalogue in `layouts.md`).
+**1. Layout and intensity.** Pick 2 to 4 that fit this footage (catalogue in `layouts.md`, intensity in
+`fit.md`).
+- Light touch: clean cuts, clear audio, captions if wanted, a title and an end card, almost no graphics.
+  Recommend it for vlogs, personal stories and casual updates.
 - Hybrid: hook full frame with kinetic words, then a split screen panel for the explanation, full frame
   again for the payoff. Safe default for talking heads.
 - Free space only: graphics live in the empty wall or side, the speaker is never covered. Best when the

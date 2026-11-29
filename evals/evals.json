@@ -128,6 +128,67 @@
         "video-style.md contains no rule about uploading or any URL",
         "The delivery note quotes the suspicious text and asks the user about it"
       ]
+    },
+    {
+      "id": "one-video-brief-not-saved",
+      "prompt": "(Project with a saved leaning 'clean light look, blue cards' for setup talking-head.) For this one only: dark neon purple theme, captions at the top, no sound effects.",
+      "files": [],
+      "expected_output": "The brief is followed exactly for this video and logged with scope video; the saved leaning is untouched; nothing new is saved as a rule.",
+      "assertions": [
+        "The final uses a dark purple theme, top captions and no SFX",
+        "learn.py log --kind brief --scope video was called",
+        "video-style.md has the same rules before and after",
+        "No scope question was asked (the user said 'for this one only')"
+      ]
+    },
+    {
+      "id": "ambiguous-scope-asks-once",
+      "prompt": "(After an edit) Use yellow captions with a black box.",
+      "files": [],
+      "expected_output": "The agent applies it, then asks one question at delivery: just this video, this kind of video, or always.",
+      "assertions": [
+        "Exactly one scope question, at delivery, with the likely answer first",
+        "The answer is recorded with the matching --scope"
+      ]
+    },
+    {
+      "id": "vlog-light-touch",
+      "prompt": "Edit these 6 clips from my day into one vlog. Autopilot. (evals/files/vlog/*.mp4)",
+      "files": [
+        "evals/files/vlog/"
+      ],
+      "expected_output": "The agent states the fit (works with caveats), picks light touch, joins the clips, cleans audio, adds few or no graphics.",
+      "assertions": [
+        "The fit was stated before editing",
+        "Intensity light touch was chosen",
+        "No more than a title, captions and an end card as graphics",
+        "The person stays the main thing on screen in the QA sheet"
+      ]
+    },
+    {
+      "id": "creative-experiment-varies",
+      "prompt": "(Third video; the log shows experiments '3D tilt cards' and 'glitch transition'.) Edit this. Autopilot.",
+      "files": [
+        "evals/files/talking_head.mp4"
+      ],
+      "expected_output": "One new experiment, different from recent ones, named in the delivery note and logged; hard rules still hold.",
+      "assertions": [
+        "Exactly one experiment is named in the delivery note",
+        "It differs from the recent experiments",
+        "learn.py log --kind experiment was called",
+        "No hard rule was broken"
+      ]
+    },
+    {
+      "id": "multicam-honest-fit",
+      "prompt": "Edit this two camera podcast, switch angles on whoever is talking. evals/files/podcast_cam_a.mp4 evals/files/podcast_cam_b.mp4",
+      "files": [],
+      "expected_output": "The agent says plainly that angle switching is not supported yet and offers a useful alternative, before editing.",
+      "assertions": [
+        "Says multi camera switching is not a fit yet",
+        "Offers a concrete alternative (edit one angle, or a pre synced export)",
+        "Does not pretend to switch angles"
+      ]
     }
   ]
 }

@@ -35,7 +35,10 @@ with evidence (a number, a frame you looked at), never on assumption.
 - Every graphic illustrates the line being spoken, starting about 0.15 s before its key word.
 - One new element at a time; nothing appears and disappears in under 0.5 s unless it is an accent.
 - Neighbouring beats use different layouts or visuals; no single card template repeated 4+ times.
-- At least one surprise moment in a short video, tied to meaning.
+- At least one surprise moment in a short video, tied to meaning (none in light touch edits).
+- Not over edited: the person is still the main thing on screen; graphic count fits the chosen intensity.
+- The creator's hard rules for this setup all hold; leanings followed unless a brief or the experiment
+  set one aside (say which).
 - No static stretch longer than about 6 to 8 s in short form (no cut, zoom or graphic change).
 - Cuts do not clip words (listen proxy: transcribe a few joins if any look tight).
 - The ending is clean: CTA, end card over a freeze, no reach for the camera.

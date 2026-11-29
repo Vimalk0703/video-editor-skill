@@ -23,6 +23,20 @@ video that went wrong.
 7. Scripts: standard library plus numpy where possible, argument lists to `subprocess` (never a shell),
    clear errors, `--help` on everything, outputs only under `edit/`.
 
+## Releasing
+
+Bump `version` in `.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry with every release.
+Plugin users only receive an update when the version changes.
+
+## Where a change belongs
+
+- `SKILL.md`: only what changes how every edit, for every creator, is done (workflow, precedence, hard
+  rules, the map of which file to read when).
+- `references/`: detail the agent reads at one step.
+- `scripts/`: anything exact or fragile.
+- A creator's `video-style.md`: their taste. Never put one creator's taste into the skill.
+- `docs/limitations.md` and `references/fit.md`: update both when a limit is found or fixed.
+
 ## Before opening a pull request
 
 ```bash

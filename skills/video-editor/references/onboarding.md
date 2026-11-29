@@ -46,8 +46,8 @@ with their videos), fill in what they answered, and leave the rest blank. Then r
 choices as rules so they are applied every time:
 
 ```bash
-python3 <skill_dir>/scripts/learn.py rule --topic look --text "Vibe: calm and clear, clean light look" --source user
-python3 <skill_dir>/scripts/learn.py rule --topic captions --text "Captions on, sound effects only" --source user
+python3 <skill_dir>/scripts/learn.py rule --tier leaning --topic look --text "Calm and clear, clean light look" --source user
+python3 <skill_dir>/scripts/learn.py rule --tier leaning --topic captions --text "Captions on, sound effects only" --source user
 ```
 
 Then continue with the normal intake for this video, using these answers as the recommended options.

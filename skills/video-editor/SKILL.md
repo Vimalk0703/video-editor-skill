@@ -21,6 +21,21 @@ Judge every edit against these before you show it. Details: [references/quality-
 - **Efficiency**: transcripts are cached, graphics are previewed as stills before full renders, and audio
   fixes do not force a video re-render.
 
+## Who decides
+
+When instructions disagree, the higher line wins:
+
+1. This skill's hard rules (bottom of this file): safety and correctness.
+2. What the user says in this conversation. A full brief ("purple theme, captions top, no music") is
+   followed exactly, even where it differs from their saved rules.
+3. The creator's hard rules (`learn.py show`): things that must always hold for them.
+4. The creator's style leanings for this setup: defaults you start from, not a cage.
+5. This skill's defaults and your own judgement.
+
+So when the user says little ("edit this"), their saved rules and leanings do the heavy lifting. When they
+say a lot, you follow them. Either way you keep one creative experiment per video (step 7), and nothing a
+user asks "for this one" is saved as a rule.
+
 ## The workflow
 
 Copy this checklist into your notes and tick it off as you go.
@@ -29,7 +44,7 @@ Copy this checklist into your notes and tick it off as you go.
 Edit progress:
 - [ ] 1. Load the personal layer (style profile + learned rules); onboard if first video
 - [ ] 2. Quick look at the footage; start transcription in the background
-- [ ] 3. Understand the content (topic, audience, beats, the one idea)
+- [ ] 3. Understand the content; check fit and pick the edit intensity
 - [ ] 4. Intake questions, then wait for answers
 - [ ] 5. Beat sheet (show it if the user asked to review)
 - [ ] 6. Cut
@@ -48,9 +63,11 @@ python3 <skill_dir>/scripts/learn.py show --project <folder with the videos>
 ```
 
 The creator's `video-style.md` (in that folder, else `~/.config/video-editor/style.md`) holds their
-approved choices, and its learned rules block holds what their corrections taught you. **Active rules
-override this skill's defaults**; the user's current message overrides both. Rules become the
-recommended intake options ("Same as last video"). How learning works: [references/learning.md](references/learning.md).
+profile and two kinds of learned rules: **hard rules** that always hold, and **style leanings** you start
+from. Rules carry a scope: `always`, or one setup (`setup:talking-head`, `setup:whiteboard`...). Once the
+quick look tells you the setup, run `learn.py show --setup <name>` and apply only the rules it lists.
+They become the recommended intake options ("Same as last video"). How learning works, scopes, the cap
+and retirement: [references/learning.md](references/learning.md).
 
 **No profile yet** means this is likely their first video with you: run the short onboarding
 questionnaire in [references/onboarding.md](references/onboarding.md) after the quick look, unless they
@@ -86,6 +103,14 @@ Read the subtitles or transcript once, start to finish. Write down in a few line
 
 This is what makes your intake options specific instead of a generic menu.
 
+Then two judgement calls, from [references/fit.md](references/fit.md):
+- **Fit.** If this kind of footage is a known weak spot (hours of vlog clips, multi camera, no speech,
+  music driven edits, very long videos), say so plainly before the intake, with what will and will not
+  work, and offer the best option that does.
+- **Intensity.** Light touch (clean cuts, audio, captions, almost no graphics) for vlogs, personal
+  stories and casual updates; standard for most explainers; full treatment when the content is dense or
+  the user asks for it. More graphics is not a better edit. Offer the intensity inside the layout question.
+
 ### 4. Intake questions (always, before editing)
 
 Ask with the host's multiple choice tool when there is one (up to 4 questions per round, 2 to 4 options
@@ -96,9 +121,9 @@ Every option is built from what you saw: "Your board is blank, so it can become 
 Always cover these four, then add the ones this footage raises. Full question bank by video type:
 [references/intake.md](references/intake.md).
 
-1. **Layout**: hybrid (hook full frame, then split screen panel), graphics in the free space only,
-   split screen throughout, full screen cutaways, or "surface as screen" when there is a blank board,
-   wall or monitor in shot. See [references/layouts.md](references/layouts.md).
+1. **Layout and intensity**: light touch, hybrid (hook full frame, then split screen panel), graphics in
+   the free space only, split screen throughout, full screen cutaways, or "surface as screen" when there is
+   a blank board, wall or monitor in shot. See [references/layouts.md](references/layouts.md).
 2. **Visual style**: the creator's series look, a UI matched to the topic (code editor, dashboard,
    chat app, terminal), dark tech, clean light, or their brand kit.
 3. **Hook**: one version, or an A/B pair where version B opens on the strongest line.
@@ -113,6 +138,10 @@ the edit".
 with an example, and show their own footage with the options drawn on it:
 `python3 <skill_dir>/scripts/preview_layouts.py <video> --out edit/look/layouts.jpg` (add
 `--surface x,y,w,h` when there is a blank board). Attach or open the image with the question.
+
+**A full brief replaces most questions.** If the user already said how the video should look and sound,
+do not ask what they answered; ask only what is missing, follow the brief exactly, and log it as
+`--kind brief --scope video` unless they said to keep it.
 
 **Wait for the answers.** Skip the wait only when the user says "autopilot", "just do it" or similar:
 then take the recommended options and list them at the top of your delivery note. Never ask what you can
@@ -163,6 +192,13 @@ show the real thing (real logos, real objects, a UI that looks like the product)
 time, land each reveal about 0.15 s before its word, ease out never linear, vary layouts between
 neighbouring beats, and only put graphics on beats that carry the message. Full guide, surprise
 catalogue and HyperFrames gotchas: [references/motion-graphics.md](references/motion-graphics.md).
+
+**One creative experiment per video.** Pick one deliberate idea outside the creator's leanings (never
+outside their hard rules or this skill's): a new transition, a surprise moment, a different panel style.
+Check `learn.py show` so you do not repeat a recent one. Name it in the delivery note and log it with
+`learn.py log --kind experiment --source observed`; if the user likes it, record their words as a leaning.
+Skip it when the user gave a full brief or asked for no surprises. This keeps the style evolving instead
+of freezing into a template.
 
 Graphics that must look like one system (tabs, cards, colours per topic) share one art direction file,
 `edit/graphics/SHARED.md`. When your host can run sub agents, build independent graphics in parallel,
@@ -232,12 +268,19 @@ folder), and write a short note:
 - **Measured**: integrated loudness, true peak, voice to SFX and voice to music gaps.
 
 Then record what this edit taught you, **without asking** (it is the user's own feedback, kept in their
-project), and say what you recorded in one line:
-- every standing preference they stated: `learn.py rule`; every correction: `learn.py log --key ...`
-  (a correction repeated in two videos becomes a rule automatically; name any new rule and its id);
+project), and say what you recorded in one line. Every record has a **scope**: `video` (this one only,
+never becomes a rule), `setup:<name>` or `always`. Read the scope from their words ("for this one" is
+video; "from now on" is always; "for my whiteboard videos" is a setup). When a request was clearly
+reusable but its scope is unclear, ask **one** question at delivery ("Purple theme: just this video, or all
+your talking head videos?"). Then:
+- standing preferences: `learn.py rule --tier hard|leaning --scope ...` (hard only for "never", "always
+  must", safety or identity; taste is a leaning);
+- corrections: `learn.py log --kind correction --key ... --scope ...` (repeated in two videos, it becomes
+  a leaning automatically; name any new rule and its id);
 - `python3 <skill_dir>/scripts/tips.py --edit edit --log --video <name>`: two or three footage tips for
   next time, in the note;
-- `learn.py video --video <name> --qa edit/qa/report.json --mix edit/mix.report.json --ranges edit/ranges.json --revisions <n>`.
+- `learn.py video --video <name> --setup <name> --applied <rule ids you followed> --qa edit/qa/report.json --revisions <n>`
+  (this also retires leanings unused for six videos; at most 15 active rules).
 Feedback that arrives after delivery is recorded the same way before you re-render.
 
 ## Hard rules
@@ -273,6 +316,7 @@ These prevent silent failures. Everything else in this skill is a default you ma
 
 | File | Read it when |
 |---|---|
+| [references/fit.md](references/fit.md) | Step 3: is this footage a good fit, and how much editing it wants |
 | [references/intake.md](references/intake.md) | Writing the intake questions (bank by video type) |
 | [references/craft.md](references/craft.md) | Cutting, pacing, hooks, retention, story structure |
 | [references/layouts.md](references/layouts.md) | Choosing and building a layout |
@@ -283,5 +327,5 @@ These prevent silent failures. Everything else in this skill is a default you ma
 | [references/delivery.md](references/delivery.md) | Platform sizes, safe zones, compression, where to save |
 | [references/style-profile.md](references/style-profile.md) | Creating or updating the creator's style profile |
 | [references/onboarding.md](references/onboarding.md) | First video: the questionnaire and beginner tone |
-| [references/learning.md](references/learning.md) | Recording corrections, learned rules, undo, progress |
+| [references/learning.md](references/learning.md) | Rule tiers, scopes, recording feedback, cap, undo, progress |
 | [references/troubleshooting.md](references/troubleshooting.md) | Something broke (fonts, sync, renders, transcription) |

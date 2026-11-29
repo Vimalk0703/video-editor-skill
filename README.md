@@ -14,33 +14,51 @@ tutorials, screen recordings, interviews, podcasts and vlogs, in any spoken lang
 It does not guess what you want. It looks at your footage first, then asks you a few sharp questions with
 recommended answers, then edits.
 
-## Install in one step
+## Set it up
 
-Open Claude Code or Codex and paste:
+It is one skill. You can install it three ways; pick the first one that fits.
+
+**1. Easiest, for anyone (Claude Code or Codex).** Paste this into your agent:
 
 ```
 Set up the video editor skill from https://github.com/Vimalk0703/video-editor-skill
 ```
 
-The agent reads [INSTALL.md](INSTALL.md), copies the skill to the right place, checks your tools and tells
-you what is missing. Restart the agent when it is done.
+The agent follows [INSTALL.md](INSTALL.md): it copies the skill into place, checks for ffmpeg, Python and
+Node, and asks before installing anything system wide. Restart the agent when it is done.
 
-Prefer doing it yourself?
-
-```bash
-git clone https://github.com/Vimalk0703/video-editor-skill.git
-cd video-editor-skill
-./install.sh --deps        # Claude Code and Codex; use --claude or --codex for one
-```
-
-Claude Code plugin route:
+**2. Claude Code users who want updates.** Install it as a plugin:
 
 ```
 /plugin marketplace add Vimalk0703/video-editor-skill
 /plugin install video-editor@video-editor-skill
 ```
 
-Any agent that reads the open Agent Skills format can also use `npx skills add Vimalk0703/video-editor-skill`.
+**3. Manual.**
+
+```bash
+git clone https://github.com/Vimalk0703/video-editor-skill.git
+cd video-editor-skill
+./install.sh --deps        # both agents; --claude or --codex for one
+```
+
+Then, for everyone: make a folder, put a video in it, open your agent there and say **"edit this video
+into a reel"**. If it is your first time, it starts with six short questions about your channel.
+
+### Skill or plugin?
+
+Same skill either way. The skill is the editor itself (instructions and scripts) and works in Claude Code,
+Codex and other agents that read the Agent Skills format. The plugin is only a wrapper that gives Claude
+Code users a one command install and updates.
+
+### Getting updates
+
+| Installed with | How updates arrive |
+|---|---|
+| Plugin | Claude Code picks up new versions when the marketplace refreshes: run `/plugin marketplace update video-editor-skill`, or turn on auto update for it in `/plugin`. |
+| Pasting the link, or `install.sh` | No automatic updates. Ask your agent to "update the video editor skill", or `git pull && ./install.sh`. |
+
+Updates never touch your style: your rules live in your own project folder, not in the skill.
 
 ## Use it
 
@@ -66,13 +84,24 @@ What happens next:
 6. **It delivers.** A full quality file, a copy small enough to send in chat, and a short note: what changed,
    what is illustrative, what you should check, and the measured levels.
 
+## Where it is strong, and where it is not (yet)
+
+Built for people talking to camera: talking heads, whiteboard and screen explainers, tutorials with a
+face. It works with caveats for one camera podcasts, non English speech, long videos and multi clip vlogs
+(where it defaults to a light touch so it does not over edit). It is not a fit yet for multi camera
+switching, footage with little or no speech, edits cut to music, or unattended batches. It does not grade
+colour cinematically, stabilise, generate footage or add licensed music, and it cannot listen, so give the
+final video one listen. When your video is a weak spot, it tells you before it starts. Full, honest list:
+[docs/limitations.md](docs/limitations.md).
+
 ## Documentation
 
 | Read this | When |
 |---|---|
 | [Getting started](docs/getting-started.md) | Your first edit, step by step |
 | [Usage examples](docs/usage.md) | Prompts for every kind of video and follow up changes |
-| [How it learns your style](docs/personalization.md) | Onboarding, learned rules, undo, progress |
+| [How it learns your style](docs/personalization.md) | Hard rules and leanings, one video vs always, experiments, undo |
+| [Where it is strong and weak](docs/limitations.md) | What it was built for, what works with caveats, what it does not do |
 | [How it works](docs/how-it-works.md) | The pipeline and why it is built this way |
 | [Scripts reference](docs/scripts.md) | Every helper script, its options and file formats |
 | [FAQ](docs/faq.md) | Privacy, cost, languages, fonts, updating, uninstalling |
@@ -101,11 +130,17 @@ the edit it gives you two or three tips for recording the next one better.
 
 ## It learns your style
 
-Every correction teaches it. Say "never put graphics on my face" once and it becomes a rule. Say "the
-effects are too loud" in two different videos and it becomes a rule by itself. Each edit starts by reading
-your rules, so the questions get fewer and the first draft gets closer. Every rule has an id you can undo
-("forget R3"), and it all lives in a small readable file in your project. Nothing from inside a video can
-ever become a rule. How it works: [docs/personalization.md](docs/personalization.md).
+Every correction teaches it, without turning it into a template:
+- Say "never put graphics on my face" once and it becomes a **hard rule**.
+- Correct the same thing in two different videos and it becomes a **style leaning**, a default it starts
+  from but can step away from.
+- Say "just for this one" (or give a full brief) and it follows you exactly, without saving anything.
+- Rules can apply to one kind of video, so your whiteboard style and your talking head style stay separate.
+- It keeps at most 15 rules, retires leanings you stopped using, and tries one new idea per video so your
+  style keeps evolving.
+
+Every rule has an id you can undo ("forget R3"), it all lives in a small readable file in your project,
+and nothing from inside a video can ever become a rule. How it works: [docs/personalization.md](docs/personalization.md).
 
 Your profile grows automatically from your corrections. You can also start from [the template](skills/video-editor/assets/style-profile.template.md) or read
 [a real profile](examples/style-profile.example.md) from an AI education channel built over dozens of edits.
@@ -152,7 +187,7 @@ fails a render that is the wrong size or too loud.
 ```
 skills/video-editor/
   SKILL.md                 the workflow the agent follows (short, points to references)
-  references/              intake questions, onboarding, learning, editing craft, layouts, motion
+  references/              fit and intensity, intake questions, onboarding, learning, craft, layouts, motion
                            graphics, captions, sound, quality bar, delivery, style profile, troubleshooting
   scripts/                 check_env, look, transcribe, pauses, cut, space, matte, make_sfx, mix,
                            captions, compose, qa, deliver, learn, tips, preview_layouts

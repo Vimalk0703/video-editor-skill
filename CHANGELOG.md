@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 (2026-11-29)
+
+- Two kinds of learned rules: hard rules that always hold, and style leanings that are a starting point.
+- Scopes: "this video only" (never saved), one setup (talking head, whiteboard, a language), or always.
+  A full brief for one video is followed exactly and never overwrites the saved style.
+- One creative experiment per video, varied against recent ones, so the style keeps evolving.
+- Stays small: at most 15 active rules, unused leanings retire after six videos, merge and restore.
+- Fit check and intensity (light touch, standard, full treatment) so vlogs and long videos are not
+  over edited, and weak spots are stated up front.
+- Precedence spelled out in SKILL.md: skill hard rules, then the user's words, then their hard rules,
+  then leanings, then defaults.
+- New: docs/limitations.md, references/fit.md; README setup paths, skill vs plugin, updates.
+- Reads v1.1 style profiles unchanged.
+
 ## 1.1.0 (2026-11-29)
 
 - First video onboarding: six plain language questions create the style profile.
