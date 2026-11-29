@@ -103,6 +103,9 @@ def case(s, mode):
 
 
 def clean(s):
+    """Caption text is untrusted (it comes from speech or subtitle files). Strip anything that could
+    become an ASS override tag, a line break or a new event line."""
+    s = re.sub(r"[\x00-\x1f\x7f]", " ", s)
     return s.replace("{", "(").replace("}", ")").replace("\\", "/")
 
 
@@ -135,6 +138,8 @@ def main():
     a = ap.parse_args()
 
     W, H = parse_size(a.size)
+    if re.search(r"[,\n\r{}]", a.font):
+        die("font name may not contain commas, braces or line breaks")
     y_default = a.y if a.y is not None else int(H * 0.75)
     data = load_json(a.words)
     words = data["words"] if isinstance(data, dict) else data

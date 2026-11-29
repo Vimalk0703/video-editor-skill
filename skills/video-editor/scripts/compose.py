@@ -17,6 +17,7 @@ Usage:
   python3 compose.py --audio-only --video edit/final.mp4 --audio edit/mix.wav --out edit/final_v2.mp4
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,24 @@ sys.path.insert(0, str(Path(__file__).parent))
 from _common import die, load_json, need, probe, run  # noqa: E402
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+# overlays.json values go into an ffmpeg filter graph; allow numbers and simple size math only.
+SAFE_EXPR = re.compile(r"^[0-9.+\-*/() ]*(?:[WHwh](?:[0-9.+\-*/() ]|[WHwh])*)?$")
+
+
+def num(v, name):
+    if isinstance(v, (int, float)):
+        return float(v)
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        die(f"overlay '{name}' must be a number, got {v!r}")
+
+
+def expr(v, name):
+    s = str(v)
+    if not SAFE_EXPR.match(s) or len(s) > 40:
+        die(f"overlay '{name}' must be a number or simple expression like (W-w)/2, got {v!r}")
+    return s
 
 
 def esc(p):
@@ -78,10 +97,10 @@ def main():
             die(f"overlay not found: {f}")
         if f.suffix.lower() in IMAGE_EXT:
             dur = float(o.get("duration", 3))
-            inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(f)]
+            inputs += ["-loop", "1", "-t", f"{num(dur, 'duration'):.3f}", "-i", str(f)]
         else:
             if "trim_start" in o:
-                inputs += ["-ss", f"{float(o['trim_start']):.3f}"]
+                inputs += ["-ss", f"{num(o['trim_start'], 'trim_start'):.3f}"]
             inputs += ["-i", str(f)]
             if "duration" not in o:
                 o["duration"] = probe(f)["duration"] - float(o.get("trim_start", 0))
@@ -105,18 +124,18 @@ def main():
 
     def add_overlay(i, o, n):
         nonlocal cur
-        st, du = float(o["start"]), float(o["duration"])
+        st, du = num(o["start"], "start"), num(o["duration"], "duration")
         chain = f"[{i}:v]fps={fps},format=yuva420p"
         if "width" in o:
-            chain += f",scale={int(o['width'])}:-1"
-        fi, fo = float(o.get("fade_in", 0)), float(o.get("fade_out", 0))
+            chain += f",scale={int(num(o['width'], 'width'))}:-1"
+        fi, fo = num(o.get("fade_in", 0), "fade_in"), num(o.get("fade_out", 0), "fade_out")
         if fi:
             chain += f",fade=t=in:st=0:d={fi}:alpha=1"
         if fo:
             chain += f",fade=t=out:st={max(0, du - fo):.3f}:d={fo}:alpha=1"
         chain += f",setpts=PTS-STARTPTS+{st:.4f}/TB[o{n}]"
         g.append(chain)
-        x, y = o.get("x", 0), o.get("y", 0)
+        x, y = expr(o.get("x", 0), "x"), expr(o.get("y", 0), "y")
         g.append(f"[{cur}][o{n}]overlay=x={x}:y={y}:eof_action=pass:"
                  f"enable='between(t,{st:.4f},{st + du:.4f})'[v{n}]")
         cur = f"v{n}"

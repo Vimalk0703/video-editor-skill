@@ -1,0 +1,71 @@
+# Scripts reference
+
+All scripts live in `skills/video-editor/scripts/`, run with `python3`, take `--help`, never modify your
+input files, and write under `edit/` by default. Only ffmpeg and numpy are required; other dependencies
+are noted.
+
+| Script | Purpose | Needs |
+|---|---|---|
+| `check_env.py` | what is installed, what is missing, install hints for your OS | |
+| `look.py` | quick look: specs, contact sheet, ruled frame, loudness, embedded subtitles | |
+| `transcribe.py` | word level transcript in any language, cached; or approximate from subtitles | faster-whisper (or `--from-srt`) |
+| `pauses.py` | speech islands from the audio envelope, keep ranges without long pauses | |
+| `cut.py` | frame exact cutting and joining, canvas conform, HDR tone map, timeline | |
+| `space.py` | head box, person box, free zones inside the safe zone | OpenCV, MediaPipe recommended |
+| `matte.py` | person matte video for putting the speaker in front of graphics | OpenCV, MediaPipe |
+| `make_sfx.py` | synthesize 17 sound effects, no licences needed | |
+| `mix.py` | voice chain, SFX on their peaks, ducked bed, auto levels, measured report | |
+| `captions.py` | word pop, plain, box or sentence captions in output time | |
+| `compose.py` | composite base, graphics, matte, captions, audio; or swap audio only | |
+| `qa.py` | measured checks and review sheets; exit code 1 on blocking failures | |
+| `deliver.py` | two pass encode under a size limit | |
+
+## Common commands
+
+```bash
+S=~/.claude/skills/video-editor/scripts      # or ~/.agents/skills/video-editor/scripts for Codex
+
+python3 $S/look.py take.mp4 --out edit/look
+python3 $S/transcribe.py take.mp4 --out edit/transcripts --lang auto --vocab "LangChain, Vimal"
+python3 $S/pauses.py take.mp4 --words edit/transcripts/take.json --min-pause 0.35 --out edit/ranges.json
+python3 $S/cut.py --ranges edit/ranges.json --size 1080x1920 --fps 30 --out edit/base.mp4
+python3 $S/cut.py --timeline edit/timeline.json --map 12.3          # where does source 12.3 s land?
+python3 $S/space.py edit/base.mp4 --out edit/space.json
+python3 $S/matte.py edit/base.mp4 --out edit/matte.mp4
+python3 $S/make_sfx.py --out edit/sfx
+python3 $S/mix.py --voice edit/base.mp4 --cues edit/cues.json --bed song.mp3 --duck --end-hold 2 --out edit/mix.wav
+python3 $S/captions.py --words edit/transcripts/take.json --timeline edit/timeline.json --size 1080x1920 \
+    --font "Inter ExtraBold" --fontsize 78 --y 1450 --fixes edit/fixes.json --out edit/captions.ass
+python3 $S/compose.py --base edit/base.mp4 --overlays edit/overlays.json --matte edit/matte.mp4 \
+    --captions edit/captions.ass --fontsdir edit/fonts --audio edit/mix.wav --end-hold 2 --out edit/final.mp4
+python3 $S/qa.py edit/final.mp4 --platform reels --expect-size 1080x1920 --out edit/qa
+python3 $S/deliver.py edit/final.mp4 --max-mb 29 --out edit/final_chat.mp4
+```
+
+## File formats
+
+`ranges.json`
+```json
+{"source": "/abs/take.mp4", "ranges": [{"start": 0.42, "end": 6.85}, {"start": 7.3, "end": 12.1, "focus_x": 0.4}]}
+```
+
+`cues.json` (times in output seconds; the sound's peak lands on `t`)
+```json
+[{"t": 0.05, "sfx": "subdrop"}, {"t": 2.04, "sfx": "pop", "gain_db": -2}, {"t": 5.1, "sfx": "/abs/custom.wav"}]
+```
+
+`overlays.json` (output seconds; graphics are full canvas transparent renders)
+```json
+[{"file": "edit/graphics/hook/render.mov", "start": 0, "duration": 4.8, "behind_person": true},
+ {"file": "edit/graphics/logo.png", "start": 3, "duration": 40, "x": "W-w-60", "y": 260, "width": 140}]
+```
+
+`fixes.json`
+```json
+{"lang chain": "LangChain", "argument generation": "augmented generation"}
+```
+
+## Sound effects in the kit
+
+whoosh, pop, tick, grains, unlock, ding, zap, type, coin, thud, subdrop, riser, glitch, shutter, buzz,
+swipe, sparkle. What each is for: `references/sound.md`.

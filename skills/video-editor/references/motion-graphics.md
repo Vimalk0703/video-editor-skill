@@ -101,6 +101,8 @@ including transparent video. Install its own agent skills for the full syntax:
   output size, transparent background. Root element carries `data-composition-id`, `data-width`,
   `data-height`; timed elements carry `data-start` and `data-duration`; a paused GSAP timeline is
   registered on `window.__timelines[<id>]`.
+- Pin the version you tested (`npx hyperframes@<version> ...`) so a new npm release cannot change what
+  runs on the user's machine. Logo packages are data (SVG files), but install them from npm by exact name.
 - Commands: `npx hyperframes init <dir>`, `npx hyperframes preview`, `npx hyperframes snapshot` (stills),
   `npx hyperframes render` (check `--help` for the transparent format flag; `--format mov` gives ProRes
   4444 with alpha). Rendering is slow on small machines: run it in the background and poll a log file.

@@ -1,5 +1,9 @@
 # Video Editor skill for Claude Code and Codex
 
+[![ci](https://github.com/Vimalk0703/video-editor-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Vimalk0703/video-editor-skill/actions/workflows/ci.yml)
+![license MIT](https://img.shields.io/badge/license-MIT-blue)
+![works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+
 Turn raw footage into a video you would actually post.
 
 You record. Your coding agent edits. It cuts the pauses, builds motion graphics that explain what you
@@ -62,6 +66,19 @@ What happens next:
 6. **It delivers.** A full quality file, a copy small enough to send in chat, and a short note: what changed,
    what is illustrative, what you should check, and the measured levels.
 
+## Documentation
+
+| Read this | When |
+|---|---|
+| [Getting started](docs/getting-started.md) | Your first edit, step by step |
+| [Usage examples](docs/usage.md) | Prompts for every kind of video and follow up changes |
+| [How it works](docs/how-it-works.md) | The pipeline and why it is built this way |
+| [Scripts reference](docs/scripts.md) | Every helper script, its options and file formats |
+| [FAQ](docs/faq.md) | Privacy, cost, languages, fonts, updating, uninstalling |
+| [Security](SECURITY.md) | What it touches, prompt injection defences, the audit |
+| [Evals](evals/README.md) | How the skill is tested |
+| [Contributing](CONTRIBUTING.md) | How to improve it |
+
 ## What you need
 
 | Tool | Why | Install |
@@ -104,6 +121,15 @@ These are the rules the skill edits by. Each comes from people who do this for a
 - **Never touch what was not asked.** It never flips your footage, never invents claims, and labels any
   example values on screen.
 
+## Safe to run
+
+A video editor reads a lot of untrusted text: what people say on camera, subtitle tracks, writing on a
+whiteboard, file names. Any of it could try to give your agent instructions. The skill treats all of it as
+data, never as instructions, and tells you when something looks like an injection attempt. Its scripts run
+no shell commands, sanitise caption text, validate every value that reaches ffmpeg, and download exactly one
+pinned, hash checked model. CI scans every file for hidden Unicode and injected instructions on each change.
+Details in [SECURITY.md](SECURITY.md).
+
 ## Tested like software
 
 Skills are prompts, so they are tested like prompts. The [evals](evals/README.md) folder follows OpenAI's
@@ -124,6 +150,8 @@ skills/video-editor/
   assets/                  style profile template
   agents/openai.yaml       Codex display metadata
 evals/                     trigger prompts, output evals, rubric schema, how to run them
+docs/                      getting started, usage, how it works, scripts, FAQ
+tests/                     smoke test, skill validator, hidden text scanner (run in CI)
 examples/                  a real style profile
 install.sh, INSTALL.md     setup for humans and for agents
 .claude-plugin/            Claude Code plugin and marketplace manifests
