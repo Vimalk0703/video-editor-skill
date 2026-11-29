@@ -1,0 +1,6 @@
+interface:
+  display_name: "Video Editor"
+  short_description: "Turn raw footage into engaging reels and shorts"
+  default_prompt: "Edit this video into an engaging reel"
+policy:
+  allow_implicit_invocation: true

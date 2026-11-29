@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+edit/
+.DS_Store
+*-workspace/

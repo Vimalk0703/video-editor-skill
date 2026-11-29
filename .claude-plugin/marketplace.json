@@ -1,0 +1,12 @@
+{
+  "name": "video-editor-skill",
+  "description": "Video editing skill for creators: cuts, motion graphics, SFX, captions, checked and measured",
+  "owner": { "name": "Vimal Kumar Parthasarathy" },
+  "plugins": [
+    {
+      "name": "video-editor",
+      "source": "./",
+      "description": "Edit raw footage into engaging reels, shorts and YouTube videos. Asks the right questions first."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+# Video Editor skill for Claude Code and Codex
+
+Turn raw footage into a video you would actually post.
+
+You record. Your coding agent edits. It cuts the pauses, builds motion graphics that explain what you
+are saying, adds sound effects that sit under your voice, writes captions, adds an end card, checks its
+own work and tells you the measured audio levels. It works for talking heads, whiteboard explainers,
+tutorials, screen recordings, interviews, podcasts and vlogs, in any spoken language.
+
+It does not guess what you want. It looks at your footage first, then asks you a few sharp questions with
+recommended answers, then edits.
+
+## Install in one step
+
+Open Claude Code or Codex and paste:
+
+```
+Set up the video editor skill from https://github.com/Vimalk0703/video-editor-skill
+```
+
+The agent reads [INSTALL.md](INSTALL.md), copies the skill to the right place, checks your tools and tells
+you what is missing. Restart the agent when it is done.
+
+Prefer doing it yourself?
+
+```bash
+git clone https://github.com/Vimalk0703/video-editor-skill.git
+cd video-editor-skill
+./install.sh --deps        # Claude Code and Codex; use --claude or --codex for one
+```
+
+Claude Code plugin route:
+
+```
+/plugin marketplace add Vimalk0703/video-editor-skill
+/plugin install video-editor@video-editor-skill
+```
+
+Any agent that reads the open Agent Skills format can also use `npx skills add Vimalk0703/video-editor-skill`.
+
+## Use it
+
+Put your video in a folder, open your agent in that folder, and say:
+
+```
+Edit this video into an engaging reel
+```
+
+What happens next:
+
+1. **It looks.** Specs, a contact sheet, a full frame with a pixel ruler, your loudness, and any subtitle
+   track already in the file. Transcription starts in the background.
+2. **It understands.** The one idea, the beats, the things you name that a graphic could show, and two or
+   three places where a surprise would make the idea land.
+3. **It asks.** Layout, visual style, hook, sound, plus whatever your footage raises (keep the whiteboard
+   visible? captions in which language? real numbers or example values?). Every option is built from your
+   footage and the recommended one comes first. Say "autopilot" to skip the questions.
+4. **It edits.** Cuts on word boundaries, graphics placed in measured free space, SFX tied to what you see,
+   music ducked under your voice, captions with your product names spelled right.
+5. **It checks.** Size, loudness, true peak, black or frozen frames, safe zones, the first three seconds.
+   Then it walks a quality rubric and fixes what fails.
+6. **It delivers.** A full quality file, a copy small enough to send in chat, and a short note: what changed,
+   what is illustrative, what you should check, and the measured levels.
+
+## What you need
+
+| Tool | Why | Install |
+|---|---|---|
+| ffmpeg | every cut, mix and render | `brew install ffmpeg` / `sudo apt install ffmpeg` / `winget install Gyan.FFmpeg` |
+| Python 3.10+ with numpy | the helper scripts | usually already there |
+| faster-whisper | word level transcripts in 99 languages | `pip install -r requirements.txt` |
+| OpenCV and MediaPipe | finding where you are in the frame, putting you in front of graphics | same |
+| Node.js 22+ | motion graphics with HyperFrames | nodejs.org or `brew install node` |
+
+Run `python3 skills/video-editor/scripts/check_env.py` any time to see what is missing.
+
+## Make it yours: the style profile
+
+The more you edit, the better it gets. After each video the skill offers to save what you approved or
+corrected into a `video-style.md` file: your handle, colours, fonts, the layout that worked for your setup,
+caption style, sound levels, words it keeps mishearing, and things it must never do. Next time those become
+the recommended answers.
+
+Start from [the template](skills/video-editor/assets/style-profile.template.md) or read
+[a real profile](examples/style-profile.example.md) from an AI education channel built over dozens of edits.
+
+## What it believes about good editing
+
+These are the rules the skill edits by. Each comes from people who do this for a living.
+
+- **Feeling and meaning come first.** Walter Murch ranks emotion and story above rhythm and continuity.
+  The skill keeps laughs, emphasis and pauses that matter, and drops graphics that do not help understanding.
+- **The hook is everything in short form.** Something moves on frame one, the promise is said and shown
+  together, something changes by second three, the explanation starts by second five.
+- **Graphics should explain, not decorate.** Learning research (Mayer's multimedia principles) shows that
+  extra material hurts understanding and that highlighting the essential helps. One idea per graphic, one
+  new element at a time, landed on the word.
+- **Show the real thing.** Real logos, real objects, a UI that looks like the product. Never a number in a box.
+- **Motion has weight.** Ease every move, anticipate and follow through, never animate linearly.
+- **Your voice wins the mix.** Speech around -14 LUFS, sound effects about 20 dB under, music 13 to 16 dB
+  under, true peak below -1 dBTP. Measured, not guessed.
+- **Respect the frame.** Nothing covers your face, nothing covers what you said must stay visible, nothing
+  important sits under the app's buttons.
+- **Never touch what was not asked.** It never flips your footage, never invents claims, and labels any
+  example values on screen.
+
+## Tested like software
+
+Skills are prompts, so they are tested like prompts. The [evals](evals/README.md) folder follows OpenAI's
+guide to testing agent skills and the Agent Skills evaluation guide: trigger tests with negative controls
+(it should not fire for "write me a script" or "design a thumbnail"), output tests with assertions on
+process, outcome and style, a JSON rubric for a grader agent, and a deterministic checker (`qa.py`) that
+fails a render that is the wrong size or too loud.
+
+## What is inside
+
+```
+skills/video-editor/
+  SKILL.md                 the workflow the agent follows (short, points to references)
+  references/              intake questions, editing craft, layouts, motion graphics, captions,
+                           sound, quality bar, delivery, style profile, troubleshooting
+  scripts/                 check_env, look, transcribe, pauses, cut, space, matte, make_sfx,
+                           mix, captions, compose, qa, deliver
+  assets/                  style profile template
+  agents/openai.yaml       Codex display metadata
+evals/                     trigger prompts, output evals, rubric schema, how to run them
+examples/                  a real style profile
+install.sh, INSTALL.md     setup for humans and for agents
+.claude-plugin/            Claude Code plugin and marketplace manifests
+```
+
+## Credits
+
+- Built from a long run of real edits for [@ai_with_vimal](https://instagram.com/ai_with_vimal).
+- Early workflow ideas from [adukhan98/video-edit](https://github.com/adukhan98/video-edit) (MIT).
+- Motion graphics render with [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0).
+- Editing principles from Walter Murch, *In the Blink of an Eye*; multimedia learning research by
+  Richard E. Mayer; the Disney animation principles by Frank Thomas and Ollie Johnston.
+- Skill design from Anthropic's skill authoring best practices, OpenAI's guide to testing agent skills
+  with evals, and the open Agent Skills specification.
+
+## License
+
+MIT. Use it, change it, share it. If it helps you post your first video, tell me.

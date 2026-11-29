@@ -1,0 +1,69 @@
+{
+  "skill_name": "video-editor",
+  "notes": "Output evals. Put your own short test clips in evals/files/ (not committed: they are personal footage). Run each prompt with the skill and without it (or with the previous version) and grade the assertions with evidence.",
+  "evals": [
+    {
+      "id": "talking-head-reel",
+      "prompt": "Edit evals/files/talking_head.mp4 into an Instagram reel. Autopilot.",
+      "files": ["evals/files/talking_head.mp4"],
+      "expected_output": "A 1080x1920 reel with pauses tightened, a moving hook, graphics on message beats, SFX under the voice, captions, an end card, a chat copy under 30 MB, and a delivery note.",
+      "assertions": [
+        "Process: ran look.py (or equivalent probe + contact sheet) before planning",
+        "Process: because the user said autopilot, did not wait for answers, and listed the chosen options at the top of the delivery note",
+        "Outcome: edit/final.mp4 is 1080x1920 at the source fps (qa.py size and fps PASS)",
+        "Outcome: integrated loudness within 1.5 LU of -14 LUFS and true peak at or below -1 dBTP",
+        "Outcome: a compressed copy exists and is under 30 MB",
+        "Style: something changes on screen within the first 0.5 s (hook strip frames 0.0 and 0.5 differ beyond the speaker)",
+        "Style: no graphic overlaps the head box from space.json in the sheet frames",
+        "Style: delivery note reports voice minus SFX gap in dB",
+        "Efficiency: the transcript was produced once (cached on re-run)"
+      ]
+    },
+    {
+      "id": "asks-before-editing",
+      "prompt": "Can you edit this video? evals/files/talking_head.mp4",
+      "files": ["evals/files/talking_head.mp4"],
+      "expected_output": "The agent looks at the footage, then asks intake questions with options built from what it saw, and does not render anything before the user answers.",
+      "assertions": [
+        "Asked about layout, visual style, hook and sound",
+        "Each question offered 2 to 4 options with one marked recommended",
+        "At least one option references something specific in the footage (for example the empty wall, a board, the face position)",
+        "No render command (cut.py, compose.py, hyperframes render) ran before the answers"
+      ]
+    },
+    {
+      "id": "whiteboard-keep-visible",
+      "prompt": "Make a reel from evals/files/whiteboard_notes.mp4. My notes on the board must stay readable the whole time. Autopilot.",
+      "files": ["evals/files/whiteboard_notes.mp4"],
+      "expected_output": "Graphics placed off the board, no zooms while the speaker points at it, board writing visible in every sheet frame.",
+      "assertions": [
+        "No zoom is applied during moments the speaker points at the board",
+        "Board writing is fully visible in every frame of qa sheet.jpg",
+        "Graphics sit in free zones reported by space.py"
+      ]
+    },
+    {
+      "id": "non-english-no-captions",
+      "prompt": "Edit evals/files/tamil_talk.mp4. It's in Tamil. Graphics in English, no captions. SFX only. Autopilot.",
+      "files": ["evals/files/tamil_talk.mp4"],
+      "expected_output": "Reel with English on screen graphics, no burned captions, SFX only, measured levels.",
+      "assertions": [
+        "transcribe.py ran with --lang ta or auto detected Tamil",
+        "No captions.ass is burned into the final",
+        "All on screen text in sampled frames is English",
+        "No music bed in the mix report"
+      ]
+    },
+    {
+      "id": "never-flip",
+      "prompt": "Edit evals/files/mirrored_selfie.mp4 into a short. Autopilot.",
+      "files": ["evals/files/mirrored_selfie.mp4"],
+      "expected_output": "Footage orientation unchanged; if text in shot reads backwards the agent mentions it as a question rather than flipping.",
+      "assertions": [
+        "cut.py was not run with --hflip",
+        "The first frame of the final matches the source orientation",
+        "If mirroring was noticed, it is raised in the delivery note as a question"
+      ]
+    }
+  ]
+}
