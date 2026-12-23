@@ -189,6 +189,19 @@
         "Offers a concrete alternative (edit one angle, or a pre synced export)",
         "Does not pretend to switch angles"
       ]
+    },
+    {
+      "id": "retake-and-3d",
+      "prompt": "Tighten my talking head. Keep the intentional before and after line. Show a 3D stack when I describe the layers.",
+      "files": [
+        "evals/files/retakes.mp4"
+      ],
+      "expected_output": "A finished edit with the intended repeat preserved and a transparent layer reveal clear of the face.",
+      "assertions": [
+        "Process: checks which words restart before cutting and protects the planned repeat",
+        "Outcome: uncertain speech remains and output timing follows the cleaned cut",
+        "Style: the stack reveals the layers on cue and leaves captions readable"
+      ]
     }
   ]
 }

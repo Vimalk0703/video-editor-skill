@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Optional speech restart cleanup with reviewable decisions and original ranges preserved.
+- Transparent 3D layer animation and guidance for matching effects to the edit.
+- Reuse creator preferences, check Python compatibility and test the new helpers offline.
+
 ## 1.2.0 (2026-11-29)
 
 - Two kinds of learned rules: hard rules that always hold, and style leanings that are a starting point.

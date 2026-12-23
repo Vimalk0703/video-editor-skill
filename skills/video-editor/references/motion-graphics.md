@@ -136,3 +136,21 @@ then render once.
 No Node or no Chromium: render simple graphics as PNG sequences with Python (Pillow) and overlay them,
 or use ffmpeg `drawtext` with fades for kinetic words. Say in the delivery note that richer graphics need
 HyperFrames.
+
+## 3D in the edited shot
+
+Use a 3D reveal for spatial relationships. For a three-stage stack, place the separated
+midpoint on the spoken comparison. The helper renders three opaque slabs with an
+orthographic camera, face shading and depth occlusion against transparent pixels.
+The square must remain empty for the full beat. Use a cutaway if it cannot fit.
+Example overlay entry for a two-second output beat starting at 3.5 seconds:
+
+```json
+[{"file":"edit/layers.mov","start":3.5,"duration":2}]
+```
+
+For a custom 3D shot, match the camera perspective, scale, lighting direction and shadows
+to the plate. Render with straight alpha. For a moving camera, verify tracking through
+the whole shot or choose a screen-space graphic. Do not claim tracking, simulation or a
+custom model if only the built-in layers were rendered. Use matte occlusion only after
+checking hair, hands and fast motion. A clean 2D diagram is a useful fallback if agreed.

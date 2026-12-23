@@ -14,6 +14,23 @@ tutorials, screen recordings, interviews, podcasts and vlogs, in any spoken lang
 It does not guess what you want. It looks at your footage first, then asks you a few sharp questions with
 recommended answers, then edits.
 
+## First talking-head edit
+
+After setup, put a copy of your video in a project folder and try:
+
+> Edit this clip into a reel. Ask me about my style in my language. Clean up restarts and long
+> gaps, keep deliberate repeats and natural emphasis. Pick visuals that explain what I say.
+> Finish the edit and tell me which cuts I should check.
+
+You can pick a pace, layout, captions and sound. Say which preferences to remember for later.
+The agent checks the rough cut before adding effects. The retake helper handles clear restarts
+across pauses with precise word timestamps. It leaves uncertain or complete repetitions for
+the agent to review. Check names and cuts before posting.
+
+A built-in 3D layer animation runs locally with NumPy and FFmpeg. Other scenes may need
+a renderer or assets. [Commands and limitations](docs/scripts.md#retakes-and-3d).
+The skill is free. Your agent subscription or model usage can cost extra.
+
 ## Set it up
 
 It is one skill. You can install it three ways; pick the first one that fits.
