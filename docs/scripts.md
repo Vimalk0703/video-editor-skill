@@ -10,6 +10,8 @@ are noted.
 | `look.py` | quick look: specs, contact sheet, ruled frame, loudness, embedded subtitles | |
 | `transcribe.py` | word level transcript in any language, cached; or approximate from subtitles | faster-whisper (or `--from-srt`) |
 | `pauses.py` | speech islands from the audio envelope, keep ranges without long pauses | |
+| `retakes.py` | compare adjacent speech ranges and optionally omit confident false starts | transcript JSON |
+| `layers3d.py` | render a rotating three-layer stack with transparent background | FFmpeg qtrle |
 | `cut.py` | frame exact cutting and joining, canvas conform, HDR tone map, timeline | |
 | `space.py` | head box, person box, free zones inside the safe zone | OpenCV, MediaPipe recommended |
 | `matte.py` | person matte video for putting the speaker in front of graphics | OpenCV, MediaPipe |
@@ -72,3 +74,28 @@ python3 $S/deliver.py edit/final.mp4 --max-mb 29 --out edit/final_chat.mp4
 
 whoosh, pop, tick, grains, unlock, ding, zap, type, coin, thud, subdrop, riser, glitch, shutter, buzz,
 swipe, sparkle. What each is for: `references/sound.md`.
+
+## Retakes and 3D
+
+Run from the project folder with S set to the installed skill’s scripts folder.
+Use the same source path as transcription and a single-speaker clip.
+
+```bash
+python3 "$S/retakes.py" --ranges edit/ranges.json --words edit/transcripts/take.json --out edit/review.json
+python3 "$S/retakes.py" --ranges edit/ranges.json --words edit/transcripts/take.json --apply --out edit/clean.json
+```
+
+The first command only reports. The second removes a repeated prefix if the first island
+has at least three distinct words, the second adds at least two words, the gap is at most
+two seconds and timings are precise with confidence of at least 0.8. Sentence endings,
+uncertain alignment and approximate subtitles inhibit removal. The retakes list preserves
+the first range and decision. Review intent before passing the chosen plan to cut.py.
+Use the original ranges for interviews, staged repeats and untrusted word timing.
+
+```bash
+python3 "$S/layers3d.py" --size 1080x1920 --fps 30 --seconds 2 --box 110,300,360 --out edit/layers.mov
+```
+
+The box is left, top and side in pixels on the final canvas. Choose a free area first.
+Add {"file":"edit/layers.mov","start":1.0,"duration":2} to the compose.py overlay array.
+It produces a transparent animated layer diagram. It does not reconstruct a room or track a camera.

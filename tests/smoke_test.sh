@@ -92,4 +92,5 @@ ACTIVE=$(sed -n '/learned:start/,/## Retired/p' video-style.md | grep -c '^- \[R
 [ "$ACTIVE" -le 4 ] || { echo "cap exceeded: $ACTIVE"; exit 1; }
 python3 "$L" video --video a --setup talking-head --applied R1 --qa edit/qa/report.json --ranges edit/ranges.json --revisions 2
 python3 "$L" progress >/dev/null
+python3 "$ROOT/tests/test_creator.py"
 echo "SMOKE TEST PASSED"

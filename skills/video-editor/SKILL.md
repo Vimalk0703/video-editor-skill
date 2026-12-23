@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: Edits raw footage the user supplies into a finished, engaging video for Reels, TikTok, Shorts or YouTube. Cuts pauses and fillers on word boundaries, adds motion graphics, VFX, sound effects, music, captions and an end card, then checks its own work and reports measured audio levels. Onboards first time creators and learns each creator's style from their corrections. Asks the user intake questions first (layout, visual style, hook, sound, what must stay visible) with recommended options built from the footage. Use when someone uploads or points to a video and wants it edited, cut, captioned, made more engaging, given motion graphics or SFX, or turned into a reel or short, including talking heads, whiteboard explainers, tutorials, screen recordings, interviews, podcasts, vlogs, product demos and videos in any spoken language. Not for generating a video from nothing, writing scripts, or thumbnails.
+description: Edits raw footage the user supplies into a finished, engaging video for Reels, TikTok, Shorts or YouTube. Tightens pauses, false starts and retakes, adds motion graphics, 3D overlays, VFX, sound effects, music, captions and an end card, then checks its own work and reports measured audio levels. Onboards first time creators and learns each creator's style from their corrections. Asks the user intake questions first (layout, visual style, hook, sound, what must stay visible) with recommended options built from the footage. Use when someone uploads or points to a video and wants it edited, cut, captioned, made more engaging, given motion graphics or SFX, or turned into a reel or short, including talking heads, whiteboard explainers, tutorials, screen recordings, interviews, podcasts, vlogs, product demos and videos in any spoken language. Not for generating a video from nothing, writing scripts, or thumbnails.
 ---
 
 # Video Editor
@@ -143,6 +143,13 @@ with an example, and show their own footage with the options drawn on it:
 do not ask what they answered; ask only what is missing, follow the brief exactly, and log it as
 `--kind brief --scope video` unless they said to keep it.
 
+For a first reel, combine onboarding with intake. Ask in the creator’s language. Reuse
+answers from their brief and profile. When it matters, ask one compact style question about
+pacing (natural or tight) and one about visuals (clean, motion graphics or a specific 3D beat).
+Use the tempo to choose pause length. Check for deliberate repeated lines in the script,
+especially before/after demonstrations. Reuse a standing preference on later edits without
+repeating the full questionnaire. Deliver the finished edit unless the creator requested a review.
+
 **Wait for the answers.** Skip the wait only when the user says "autopilot", "just do it" or similar:
 then take the recommended options and list them at the top of your delivery note. Never ask what you can
 measure (fps, orientation, where the face is, which words are fillers).
@@ -162,11 +169,20 @@ Write it to `edit/plan.md`.
 
 ```bash
 python3 <skill_dir>/scripts/pauses.py <video> --words edit/transcripts/<name>.json --min-pause 0.35 --out edit/ranges.json
-python3 <skill_dir>/scripts/cut.py <video> --ranges edit/ranges.json --size 1080x1920 --fps 30 --out edit/base.mp4
+# Single-speaker retakes only. For other footage use ranges.json directly.
+python3 <skill_dir>/scripts/retakes.py --ranges edit/ranges.json --words edit/transcripts/<name>.json --apply --out edit/clean.json
+# Inspect the plan as described below before rendering.
+python3 <skill_dir>/scripts/cut.py <video> --ranges edit/clean.json --size 1080x1920 --fps 30 --out edit/base.mp4
 ```
 
-`pauses.py` finds real speech from the audio envelope (transcripts hide pauses inside words), keeps
-whole words, and writes keep ranges. Edit `ranges.json` by hand to drop slips, false starts and fillers.
+`pauses.py` finds real speech from the audio envelope (transcripts hide pauses inside words), writes
+keep ranges and flags possible clipped words. For tight single-speaker edits run the retake pass.
+It trims a confident unfinished phrase repeated at the beginning of the next speech island.
+It keeps complete repeats, low-confidence matches and approximate subtitle matches for review.
+Read the transcript around **every** proposed removal and check the script. Restore any intentional
+line from the original ranges. Resolve clipped-word flags, inspect gaps and remove clear duplicate
+takes or filler left inside an island at verified word boundaries. Preserve uncertain speech.
+Use fresh output names on reruns. Finish the rough cut before timing any effects.
 `cut.py` cuts every range on frame boundaries with 30 ms audio fades, joins them losslessly and writes
 `edit/timeline.json` (source time to output time). Everything after this step uses output time.
 
@@ -192,6 +208,18 @@ show the real thing (real logos, real objects, a UI that looks like the product)
 time, land each reveal about 0.15 s before its word, ease out never linear, vary layouts between
 neighbouring beats, and only put graphics on beats that carry the message. Full guide, surprise
 catalogue and HyperFrames gotchas: [references/motion-graphics.md](references/motion-graphics.md).
+
+**3D when it teaches the point.** For a layered concept, use the built-in transparent 3D stack
+in a measured empty square. Example for a verified clear area on a 1080x1920 frame:
+
+```bash
+python3 <skill_dir>/scripts/layers3d.py --size 1080x1920 --fps 30 --seconds 2 --box 100,280,380 --out edit/layers.mov
+```
+
+Match the base canvas and fps. Add the file and output start time to the overlay list for step 10.
+For another shape, use a suitable renderer already available and permitted, or ask for a matching asset.
+Never substitute the stack for an unrelated subject. Check first, widest and last frames over the
+footage, including moving hands, caption space and any matte. See the 3D section of the graphics guide.
 
 **One creative experiment per video.** Pick one deliberate idea outside the creator's leanings (never
 outside their hard rules or this skill's): a new transition, a surprise moment, a different panel style.

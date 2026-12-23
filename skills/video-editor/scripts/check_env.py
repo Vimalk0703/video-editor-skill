@@ -8,6 +8,7 @@ import argparse
 import importlib.util
 import json
 import platform
+import sys
 import shutil
 import subprocess
 
@@ -71,7 +72,8 @@ def main():
     osname = platform.system()
     hints = HINTS.get(osname, HINTS["Linux"])
     report = {"os": osname, "required": {}, "optional": {}, "ffmpeg_filters": ffmpeg_features()}
-    ok = True
+    ok = sys.version_info >= (3, 10)
+    report["required"]["Python 3.10+"] = {"ok": ok, "version": platform.python_version()}
     for item in REQUIRED:
         has, ver = present(item)
         report["required"][item] = {"ok": has, "version": ver}
